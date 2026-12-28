@@ -4,72 +4,76 @@
 <meta charset="utf-8">
 <title>Mapa do Hot Beach</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#2f5da8">
+<meta name="theme-color" content="#1784c7">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icone-192.png">
 <link rel="apple-touch-icon" href="icone-192.png">
+<meta name="apple-mobile-web-app-title" content="Hot Beach">
 <style>
-:root{--azul:#2f5da8;--azul2:#234a89;--verm:#c8161c;--amar:#ffd23f;--tinta:#14233d;--papel:#fff;--linha:#dbe2ec;--suave:#51607a}
+:root{--azul:#1769b5;--azul2:#12528e;--amar:#ffd23f;--tinta:#14233d;--papel:#fff;--linha:#e1e7ef;--suave:#51607a}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0;overflow:hidden;background:#4d8a1b;color:var(--tinta);font:16px/1.4 ui-rounded,"SF Pro Rounded",Nunito,"Segoe UI",Roboto,sans-serif}
+html,body{height:100%;margin:0;overflow:hidden;background:#cfe6a6;color:var(--tinta);font:16px/1.4 ui-rounded,"SF Pro Rounded",Nunito,"Segoe UI",Roboto,sans-serif}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--amar);outline-offset:2px}
 [hidden]{display:none!important}
 #app{height:100%;display:flex;flex-direction:column}
-#map{position:relative;flex:1;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:#4d8a1b}
-#world{position:absolute;left:0;top:0;width:1920px;height:930px;transform-origin:0 0;background:url(mapa.jpg) 0 0/1920px 1486px no-repeat}
-#over{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-header{position:absolute;z-index:2;top:0;left:0;right:0;padding:calc(10px + env(safe-area-inset-top)) 0 0;pointer-events:none}
+#map{position:relative;flex:1;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+header{position:absolute;z-index:2;top:0;left:0;right:0;padding-top:calc(10px + env(safe-area-inset-top));pointer-events:none}
 header>*{pointer-events:auto}
-#q{display:block;width:calc(100% - 24px);max-width:520px;margin:0 12px;height:48px;border:0;border-radius:24px;padding:0 20px;background:var(--papel);box-shadow:0 2px 10px #0004}
+#q{display:block;width:calc(100% - 24px);max-width:520px;margin:0 12px;height:48px;border:0;border-radius:24px;padding:0 20px;background:var(--papel);box-shadow:0 2px 10px #0003}
 #cats{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}
 #cats::-webkit-scrollbar{display:none}
-#cats button{flex:none;height:44px;padding:0 16px;border-radius:22px;background:var(--papel);font-weight:600;box-shadow:0 1px 6px #0003}
-#cats button[aria-pressed=true]{background:var(--amar)}
+#cats button{flex:none;height:44px;padding:0 16px 0 12px;border-radius:22px;background:var(--papel);font-weight:600;box-shadow:0 1px 6px #0003;display:flex;align-items:center;gap:8px}
+#cats button::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c)}
+#cats button[aria-pressed=true]{background:var(--c);color:#fff}
+#cats button[aria-pressed=true]::before{background:#fff}
 #side{position:absolute;z-index:2;right:12px;bottom:30px;display:grid;gap:10px}
 #side button{width:52px;height:52px;border-radius:50%;background:var(--papel);display:grid;place-items:center;box-shadow:0 2px 10px #0004}
 #side button.on{background:var(--azul);color:#fff}
 #side svg{width:26px;height:26px}
-#panel{z-index:3;background:var(--papel);border-radius:20px 20px 0 0;margin-top:-16px;padding:16px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #0003;max-height:56%;overflow-y:auto;overscroll-behavior:contain}
+#panel{z-index:3;background:var(--papel);border-radius:20px 20px 0 0;margin-top:-16px;padding:16px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #0003;max-height:50%;overflow-y:auto;overscroll-behavior:contain}
 #panel h1,#panel h2{margin:0;font-size:22px;line-height:1.15}
 #panel p{margin:6px 0 0;color:var(--suave)}
 .big{width:100%;min-height:52px;margin-top:12px;border-radius:26px;background:var(--azul);color:#fff;font-weight:700;font-size:17px}
 .big:active{background:var(--azul2)}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.sec{flex:1 1 130px;min-height:46px;padding:4px 14px;border-radius:23px;background:#e8eef8;color:var(--azul2);font-weight:600}
+.sec{flex:1 1 130px;min-height:46px;padding:4px 14px;border-radius:23px;background:#e8f1fa;color:var(--azul2);font-weight:600;text-align:center;text-decoration:none;display:grid;place-items:center}
+.f{display:block;margin-top:12px;font-weight:600}
+.f input{display:block;width:100%;height:50px;margin-top:4px;border:2px solid #b9c6d6;border-radius:14px;padding:0 14px;background:#fff;font-weight:400}
+.code{font-size:30px;font-weight:800;letter-spacing:.08em;user-select:all;-webkit-user-select:all}
 .top{display:flex;align-items:center;gap:14px}
 .top>div{flex:1}
-.x{flex:none;width:44px;height:44px;border-radius:50%;background:#e8eef8;font-size:22px;line-height:1}
-#arrow{flex:none;width:60px;height:60px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center}
+.x{flex:none;width:44px;height:44px;border-radius:50%;background:#e8f1fa;font-size:22px;line-height:1}
+#arrow{flex:none!important;width:60px;height:60px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center}
 #arrow svg{width:34px;height:34px}
 .dist{font-size:30px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
 #msg{background:#fff3c4;color:#4a3800;border-radius:14px;padding:10px 14px;margin:0 0 12px}
 #msg a{color:inherit;font-weight:700}
 ul{list-style:none;margin:8px 0 0;padding:0}
 li+li{border-top:1px solid var(--linha)}
-li button{display:flex;width:100%;min-height:50px;align-items:center;gap:12px;text-align:left;padding:6px 2px}
-li b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--verm);color:#fff;font-size:14px}
-li b.my{background:var(--amar);color:var(--tinta)}
+li button{display:flex;width:100%;min-height:52px;align-items:center;gap:12px;text-align:left;padding:6px 2px}
+li canvas{flex:none;width:34px;height:34px}
 li span{flex:1}
 li i{flex:none;font-style:normal;color:var(--suave);font-variant-numeric:tabular-nums}
+small{display:block;margin-top:14px;font-size:13px;color:var(--suave)}
 @media(min-width:800px){#app{flex-direction:row-reverse}#panel{width:380px;max-height:none;height:100%;border-radius:0;margin:0}}
-@media(prefers-reduced-motion:no-preference){#pulse{animation:p 2s ease-out infinite}@keyframes p{from{opacity:.5}to{opacity:.12}}}
 </style>
 </head>
 <body>
 <div id="app">
-  <main id="map" aria-label="Mapa ilustrado do parque">
-    <div id="world"></div>
-    <svg id="over" aria-hidden="true"></svg>
+  <main id="map" aria-label="Mapa do parque em escala real">
+    <canvas id="cv" aria-hidden="true"></canvas>
     <header>
       <input id="q" type="search" placeholder="Buscar atração, banheiro, bar" aria-label="Buscar no parque" autocomplete="off">
       <div id="cats"></div>
     </header>
     <div id="side">
-      <button id="mark" aria-label="Marcar onde estou" title="Marcar onde estou"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 7v5M9.500 9.500h5"/></svg></button>
-      <button id="loc" aria-label="Mostrar onde estou" title="Mostrar onde estou"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.500" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+      <button id="north" aria-label="Endireitar o mapa" title="Endireitar o mapa" hidden><svg viewBox="0 0 24 24"><path d="M12 2l5 10H7z" fill="#d8262c"/><path d="M12 22L7 12h10z" fill="#9aa7b8"/></svg></button>
+      <button id="mark" aria-label="Marcar onde estou" title="Marcar onde estou"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 7v5M9.500 9.500h5"/></svg></button>
+      <button id="loc" aria-label="Seguir minha posição" title="Seguir minha posição"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l7 17-7-4-7 4z"/></svg></button>
     </div>
   </main>
   <section id="panel" aria-label="Lugares e rota">
@@ -77,12 +81,15 @@ li i{flex:none;font-style:normal;color:var(--suave);font-variant-numeric:tabular
     <div id="body"></div>
   </section>
 </div>
-<script src="geo.js"></script>
+<script src="parque.js"></script>
+<script src="familia.js"></script>
 <script>
 {
-const $ = id => document.getElementById(id);
+const $ = id => document.getElementById(id), cv = $('cv'), g = cv.getContext('2d');
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const W = 1920, H = 930;
+const RAD = Math.PI / 180, FONT = 'ui-rounded,"SF Pro Rounded",Nunito,"Segoe UI",Roboto,sans-serif';
+const COR = { tudo: '#14233d', atr: '#d8262c', agua: '#0f84c4', kids: '#e06a00', com: '#a83a8f', wc: '#2b4fa3', bang: '#8a6233', serv: '#4b5a70', hotel: '#16835a', my: '#b98500' };
+const GENTE = ['#7b2ff2', '#007a6c', '#c2185b', '#a84300', '#1f5fbf', '#5d6b00'];
 const CATS = [['tudo','Tudo'],['atr','Radicais'],['agua','Piscinas'],['kids','Crianças'],['com','Comida e bar'],['wc','Banheiros'],['bang','Bangalôs'],['serv','Serviços'],['hotel','Hotéis']];
 const NOTE = {
   7: 'Descida em dupla.', 9: 'Tirolesa, com saída na torre do Irado. Costuma ser paga à parte.',
@@ -90,224 +97,339 @@ const NOTE = {
   16: 'Tem bar na piscina.', 36: 'Circuito suspenso com passarelas.'
 };
 const ALSO = { com: [16], wc: [4] };
+// Icones 24x24, em traco branco.
+const ICON = {
+  slide: 'M6 4v16M6 6c7 0 4 12 13 12M3 8h6M3 13h4', wave: 'M3 9c3-3 6 3 9 0s6-3 9 0M3 15c3-3 6 3 9 0s6-3 9 0', kid: 'M12 13a5 5 0 1 0-.01-10A5 5 0 0 0 12 13zM12 13l-1.500 2h3zM12 15c0 3-3 3-2 6',
+  food: 'M7 3v7M4.500 3v4a2.500 2.500 0 0 0 5 0V3M7 10v11M17 21V3c-3 1-4 5-4 9h4', hut: 'M3 11l9-7 9 7M6 11v9M18 11v9M6 15h12', plus: 'M12 4v16M4 12h16', star: 'M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z',
+  bed: 'M3 6v13M3 15h18v4M21 15v-2a3 3 0 0 0-3-3h-7v5M7 12.500a1.500 1.500 0 1 0-.01-3 1.500 1.500 0 0 0 .01 3z', key: 'M8 16a4 4 0 1 0-.01-8A4 4 0 0 0 8 16zM12 12h9M18 12v4', zip: 'M3 5l18 6M11 8v4M8 12h6l-1 7H9z', ball: 'M12 21a9 9 0 1 0-.01-18A9 9 0 0 0 12 21zM12 8l4 3-1.500 4.500h-5L8 11zM12 3v5M20.500 10L16 11M17.500 19l-3-3.500M6.500 19l3-3.500M3.500 10L8 11'
+};
+const IP = Object.fromEntries(Object.entries(ICON).map(([k, d]) => [k, new Path2D(d)]));
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 
-let view = { s: 1, x: 0, y: 0 }, cat = 'tudo', dest = null, marking = false, listOpen = false;
-let raw = null, me = null, acc = 0, heading = null, course = null, step = null, follow = false, watch = null, arrived = false, lock = null;
-let off = store.get('hb-ajuste', [0, 0]);
-let mine = store.get('hb-meus', []);
+const HOME = -34; // rumo da visao geral
+let W = 0, H = 0, D = 1;
+const cam = { x: 1240, y: 800, s: .4, b: HOME, a: .5 }, to = { ...cam }; // centro, zoom, rumo para cima, altura da ancora
+let cat = 'tudo', dest = null, marking = false, listOpen = false, way = null, wayFrom = null;
+let raw = null, me = null, shown_me = null, acc = 0, heading = null, course = null, step = null, follow = 0, watch = null, arrived = false, lock = null;
+let off = store.get('hb-ajuste', [0, 0]), mine = store.get('hb-meus', []);
 
-// Lugares marcados pela familia viram itens iguais aos do mapa.
-const mineItems = () => mine.map(m => { const p = toPlane(...m.ll), d = planeToDraw(...p); return { id: m.id, name: m.name, my: true, ll: m.ll, p, x: d[0], y: d[1] }; });
-const all = () => [...mineItems(), ...PLACES.map(p => ({ ...p, id: 'p' + p.n }))];
+const mineItems = () => mine.map(m => ({ id: m.id, name: m.name, my: true, cat: 'my', icon: 'star', pr: 0, p: toPlane(...m.ll) }));
+const fam = new Familia(() => { panel(); paint(); }, store.get('hb-grupo', null));
+const ago = t => { const m = Math.floor((Date.now() - t) / 60000); return m < 2 ? '' : m < 60 ? `há ${m} min` : `há ${Math.floor(m / 60)} h`; };
+const famCor = new Map(); // cada pessoa fica com uma cor propria
+const corDe = id => { if (!famCor.has(id)) famCor.set(id, GENTE[famCor.size % GENTE.length]); return famCor.get(id); };
+const nomeIgual = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
+// Quem trocou de navegador para o app deixa uma copia parada com o mesmo nome: ela some.
+const copia = m => ago(m.t) && (nomeIgual(m.name, fam.name) || [...fam.members.values()].some(o => o !== m && o.t > m.t && nomeIgual(o.name, m.name)));
+const famItems = () => [...fam.members.values()].filter(m => !copia(m)).sort((a, b) => a.id < b.id ? -1 : 1).map(m => ({ id: 'f' + m.id, name: m.name, fam: true, cat: 'my', col: corDe(m.id), icon: [...m.name][0].toUpperCase(), pr: -1, t: m.t, old: ago(m.t), p: toPlane(...m.ll) }));
+const all = () => [...famItems(), ...mineItems(), ...PLACES];
+const target = () => dest && all().find(p => p.id === dest);
 const dist = p => me ? Math.hypot(me[0] - p.p[0], me[1] - p.p[1]) / PX_M : null;
 const fmt = m => m >= 1000 ? (m / 1000).toFixed(1).replace('.', ',') + ' km' : (m < 100 ? Math.round(m / 5) * 5 : Math.round(m / 10) * 10) + ' m';
 const inPark = () => me && me[0] > 40 && me[0] < 2030 && me[1] > 60 && me[1] < 1520;
 const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-
+const face = () => heading ?? course;
 function say(html) { $('msg').hidden = !html; $('msg').innerHTML = html || ''; }
 
-/* ---------- mapa: arrastar, pinca, zoom ---------- */
-const box = () => $('map').getBoundingClientRect();
-function clamp() {
-  const b = box(), min = Math.min(b.width / W, b.height / H);
-  view.s = Math.max(min, Math.min(2.6, view.s));
-  const lim = (v, size, full) => full <= size ? (size - full) / 2 : Math.max(size - full - size * .3, Math.min(size * .3, v));
-  view.x = lim(view.x, b.width, W * view.s); view.y = lim(view.y, b.height, H * view.s);
+/* ---------- formas, montadas uma vez ---------- */
+const poly = (pts, close = true) => { const p = new Path2D(); pts.forEach((q, i) => i ? p.lineTo(...q) : p.moveTo(...q)); if (close) p.closePath(); return p; };
+function soft(pts, close = true) { // curva suave pelos pontos medios
+  const p = new Path2D(), n = pts.length, mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  if (close) { p.moveTo(...mid(pts[n - 1], pts[0])); for (let i = 0; i < n; i++) p.quadraticCurveTo(...pts[i], ...mid(pts[i], pts[(i + 1) % n])); p.closePath(); }
+  else { p.moveTo(...pts[0]); for (let i = 1; i < n - 1; i++) p.quadraticCurveTo(...pts[i], ...mid(pts[i], pts[i + 1])); p.lineTo(...pts[n - 1]); }
+  return p;
 }
-function zoomAt(k, cx, cy) { const o = view.s, b = box(), min = Math.min(b.width / W, b.height / H); view.s = Math.max(min, Math.min(2.6, o * k)); const r = view.s / o; view.x = cx - (cx - view.x) * r; view.y = cy - (cy - view.y) * r; draw(); }
-function center(x, y, s) { const b = box(); if (s) view.s = s; view.x = b.width / 2 - x * view.s; view.y = b.height / 2 + 30 - y * view.s; draw(); }
-function frame(pts) {
-  const b = box(), xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
-  const w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys);
-  center((Math.max(...xs) + Math.min(...xs)) / 2, (Math.max(...ys) + Math.min(...ys)) / 2, Math.min(1.5, (b.width - 110) / (w || 1), Math.max(60, b.height - 240) / (h || 1)));
-}
-const ptr = new Map(); let moved = 0;
-$('map').addEventListener('pointerdown', e => {
-  if (e.target.closest('header,#side')) return;
-  if (!ptr.size) moved = 0;
-  ptr.set(e.pointerId, [e.clientX, e.clientY]); $('map').setPointerCapture(e.pointerId); $('q').blur();
-});
-$('map').addEventListener('pointermove', e => {
-  const o = ptr.get(e.pointerId); if (!o) return;
-  const n = [e.clientX, e.clientY], b = box();
-  moved += Math.hypot(n[0] - o[0], n[1] - o[1]);
-  if (ptr.size === 1) { view.x += n[0] - o[0]; view.y += n[1] - o[1]; if (moved > 8) follow = false; }
-  else if (ptr.size === 2) {
-    const q = [...ptr].find(([k]) => k !== e.pointerId)[1];
-    const k = Math.hypot(n[0] - q[0], n[1] - q[1]) / (Math.hypot(o[0] - q[0], o[1] - q[1]) || 1);
-    view.x += (n[0] - o[0]) / 2; view.y += (n[1] - o[1]) / 2; follow = false;
-    zoomAt(k, (n[0] + q[0]) / 2 - b.left, (n[1] + q[1]) / 2 - b.top);
+const S = {
+  park: poly(PARK), parking: PARKING.map(p => poly(p)), sand: SAND.map(p => soft(p)), water: WATER.map(p => soft(p)), river: RIVER.map(p => soft(p, false)), island: ISLAND.map(p => soft(p)),
+  lawn: LAWN.map(p => soft(p)), build: BUILD.map(([t, ...p]) => [t, poly(p)]), slides: SLIDES.map(([c, ...p]) => [c, soft(p, false)]), pipe: soft(PIPE), fan: poly(FAN), zip: poly(ZIP, false),
+  streets: STREETS.map(([w, n, ...p]) => [w, poly(p, false)]), paths: PATHS.map(([ok, ...p]) => [ok, soft(p, false)])
+};
+const TREE = [new Path2D(), new Path2D(), new Path2D()];
+{ // arvores espalhadas so onde nao ha agua, caminho ou predio
+  let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const c = document.createElement('canvas').getContext('2d'), solid = [...S.parking, ...S.sand, ...S.water, ...S.lawn, ...S.build.map(b => b[1]), S.pipe, S.fan];
+  const lines = [...S.river.map(p => [p, 34]), ...S.paths.map(p => [p[1], 20]), ...S.slides.map(p => [p[1], 14]), ...S.streets.map(p => [p[1], p[0] + 12])];
+  const free = (x, y, r) => [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]].every(([a, b]) => c.isPointInPath(S.park, x + a, y + b) && !solid.some(p => c.isPointInPath(p, x + a, y + b))) && !lines.some(([p, w]) => { c.lineWidth = w; return c.isPointInStroke(p, x, y); });
+  const dot = (p, x, y, r) => { p.moveTo(x + r, y); p.arc(x, y, r, 0, 7); };
+  for (let x = 490; x < 1930; x += 17) for (let y = 400; y < 1400; y += 17) {
+    const a = x + rnd() * 13, b = y + rnd() * 13, r = 5 + rnd() * 5;
+    if (rnd() < .82 && free(a, b, r)) { dot(TREE[0], a - 2, b + 2.500, r); dot(TREE[1], a, b, r); dot(TREE[2], a + r * .25, b - r * .25, r * .55); }
   }
-  ptr.set(e.pointerId, n); draw();
+}
+
+/* ---------- camera ---------- */
+const proj = p => { const dx = p[0] - cam.x, dy = p[1] - cam.y, c = Math.cos(cam.b * RAD), s = Math.sin(cam.b * RAD); return [W / 2 + (-dx * s + dy * c) * cam.s, H * cam.a - (dx * c + dy * s) * cam.s]; };
+const unproj = (X, Y) => { const r = (X - W / 2) / cam.s, u = (H * cam.a - Y) / cam.s, c = Math.cos(cam.b * RAD), s = Math.sin(cam.b * RAD); return [cam.x + u * c - r * s, cam.y + u * s + r * c]; };
+const smin = () => Math.min(W / 1100, H / 2300, .5) || .2;
+const limit = o => { o.s = Math.max(smin(), Math.min(6, o.s)); o.x = Math.max(60, Math.min(2000, o.x)); o.y = Math.max(100, Math.min(1450, o.y)); };
+const jump = () => { limit(cam); Object.assign(to, cam); paint(); };
+let busy = false;
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+function paint() { if (!busy) { busy = true; requestAnimationFrame(tick); } }
+function tick() {
+  busy = false; let go = false; const k = calm.matches ? 1 : .2;
+  if (follow && inPark()) { to.x = me[0]; to.y = me[1]; if (follow === 2 && face() != null) to.b = face(); to.a = follow === 2 ? .66 : .56; }
+  if (!ptr.size) {
+    limit(to);
+    for (const q of ['x', 'y', 's', 'a']) { const d = to[q] - cam[q]; if (Math.abs(d) > (q === 's' ? .002 : q === 'a' ? .002 : .15)) { cam[q] += d * k; go = true; } else cam[q] = to[q]; }
+    const d = ((to.b - cam.b + 540) % 360 + 360) % 360 - 180; if (Math.abs(d) > .3) { cam.b += d * k; go = true; } else cam.b = to.b;
+  }
+  if (me) { if (!shown_me || Math.hypot(me[0] - shown_me[0], me[1] - shown_me[1]) > 200) shown_me = [...me]; for (const i of [0, 1]) { const d = me[i] - shown_me[i]; if (Math.abs(d) > .15) { shown_me[i] += d * k; go = true; } } }
+  draw(); if (go) paint();
+}
+function frame(pts) { // enquadra os pontos, com o parque em pe na tela
+  follow = 0; to.b = HOME; to.a = .5; const c = Math.cos(HOME * RAD), n = Math.sin(HOME * RAD);
+  const us = pts.map(p => p[0] * c + p[1] * n), rs = pts.map(p => p[1] * c - p[0] * n), a = Math.min(...us), b = Math.max(...us), l = Math.min(...rs), r = Math.max(...rs), top = 150, low = 45;
+  to.s = Math.max(smin(), Math.min(2.4, (W - 80) / (r - l || 1), Math.max(80, H - top - low) / (b - a || 1)));
+  const u = (a + b) / 2 + (top - low) / 2 / to.s, m = (l + r) / 2; to.x = u * c - m * n; to.y = u * n + m * c; ui(); paint();
+}
+/* ---------- desenho ---------- */
+const HUE = { c: ['#fbf4e8', '#d9cbb4'], h: ['#f3dcc6', '#cda788'], e: ['#d8b596', '#a98667'], t: ['#c79a5e', '#94703e'] };
+function chip(c, x, y, r, col, icon, sel) {
+  c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = col; c.fill(); c.lineWidth = sel ? 4 : 2; c.strokeStyle = sel ? '#ffd23f' : '#fff'; c.stroke();
+  if (r < 8) return; c.fillStyle = c.strokeStyle = '#fff';
+  if (!IP[icon]) { c.font = `800 ${icon.length > 1 ? r * .85 : r * 1.250}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(icon === 'wc' ? 'WC' : icon, x, y + r * .06); return; }
+  c.save(); const k = r * 1.200 / 24; c.translate(x - 12 * k, y - 12 * k); c.scale(k, k); c.lineWidth = 2.200; c.lineCap = c.lineJoin = 'round'; c.stroke(IP[icon]); c.restore();
+}
+function lines(name) { const w = name.split(' '); if (name.length < 15 || w.length < 2) return [name]; let a = '', i = 0; while (i < w.length - 1 && (a + w[i]).length < name.length / 2) a += w[i++] + ' '; return [a.trim(), w.slice(i).join(' ')].filter(Boolean); }
+function draw() {
+  if (!W) return;
+  const s = cam.s, c = Math.cos(cam.b * RAD), n = Math.sin(cam.b * RAD), stroke = (p, w, col) => { g.lineWidth = w; g.strokeStyle = col; g.stroke(p); }, fill = (p, col) => { g.fillStyle = col; g.fill(p); };
+  g.setTransform(D, 0, 0, D, 0, 0); g.fillStyle = '#e4ebd6'; g.fillRect(0, 0, W, H);
+  const a = -n * s * D, b = -c * s * D, e = c * s * D, f = -n * s * D;
+  g.setTransform(a, b, e, f, D * W / 2 - a * cam.x - e * cam.y, D * H * cam.a - b * cam.x - f * cam.y);
+  g.lineCap = g.lineJoin = 'round'; g.setLineDash([]);
+  for (const [w, p] of S.streets) stroke(p, w + 4, '#cdd3c3'); for (const [w, p] of S.streets) stroke(p, w, '#fff');
+  fill(S.park, '#bfe08d'); stroke(S.park, 3, '#8fb65f');
+  for (const p of S.lawn) fill(p, '#d3ec9f'); for (const p of S.parking) { fill(p, '#dcdfe2'); stroke(p, 1.500, '#c2c7cd'); }
+  for (const p of S.sand) { fill(p, '#fbe7b2'); stroke(p, 1.500, '#ecd293'); }
+  for (const [ok, p] of S.paths) if (ok) stroke(p, 11, '#dfc996');
+  for (const [ok, p] of S.paths) if (ok) stroke(p, 8.500, '#fffaf0'); else { g.setLineDash([.1, 9]); stroke(p, 5, '#fffaf0'); g.setLineDash([]); }
+  fill(TREE[0], '#0000001c'); fill(TREE[1], '#7fbb55'); fill(TREE[2], '#9bd06b');
+  for (const p of S.water) { stroke(p, 6, '#fff'); fill(p, '#4ec6e6'); stroke(p, 2, '#2ba9cf'); }
+  for (const p of S.river) stroke(p, 23, '#fff'); for (const p of S.river) stroke(p, 18, '#2ba9cf'); for (const p of S.river) stroke(p, 14, '#4ec6e6');
+  g.beginPath(); g.arc(1355, 757, 18, 0, 7); g.fillStyle = '#4ec6e6'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#fff'; g.stroke();
+  for (const p of S.island) { fill(p, '#8cc963'); stroke(p, 2, '#f2dca4'); }
+  fill(S.fan, '#ffb59a'); stroke(S.fan, 2, '#fff');
+  for (const [t, p] of S.build) { g.save(); g.translate(-3, 3); fill(p, '#00000026'); g.restore(); fill(p, HUE[t][0]); stroke(p, 1.500, HUE[t][1]); }
+  for (const [x, y, r] of HUTS) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = '#c79a5e'; g.fill(); g.lineWidth = 1.500; g.strokeStyle = '#94703e'; g.stroke(); }
+  fill(S.pipe, '#e9f4fb'); stroke(S.pipe, 3, '#6fb4dc');
+  for (const [, p] of S.slides) stroke(p, 6.500, '#fff'); for (const [col, p] of S.slides) stroke(p, 3.500, col);
+  for (const [col, x, y, r] of LOOPS) { g.beginPath(); g.arc(x, y, r, 0, 7); g.lineWidth = 6.500; g.strokeStyle = '#fff'; g.stroke(); g.lineWidth = 3.500; g.strokeStyle = col; g.stroke(); }
+  g.setLineDash([10, 6]); stroke(S.zip, 1.600, '#5a6473'); g.setLineDash([]);
+  g.setTransform(D, 0, 0, D, 0, 0);
+
+  const d = target(), near = inPark();
+  if (d && near && way) { // rota
+    const q = way.pts.map(proj); g.beginPath(); q.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p));
+    g.lineWidth = 11; g.strokeStyle = '#fff'; g.stroke(); g.lineWidth = 7; g.strokeStyle = '#d8262c'; if (way.straight) { g.lineWidth = 5; g.setLineDash([.1, 10]); } g.stroke(); g.setLineDash([]);
+  }
+  // icones primeiro, nomes depois; o que nao cabe vira ponto ou some
+  const box = [], hit = (x, y, w, h) => box.some(o => x < o[2] && x + w > o[0] && y < o[3] && y + h > o[1]);
+  if (near) { const [x, y] = proj(shown_me); box.push([x - 20, y - 22, x + 20, y + 22]); }
+  const set = new Set(cat === 'tudo' && !$('q').value.trim() ? [] : list().map(p => p.id)), on = p => !set.size || p.fam || set.has(p.id);
+  const items = all().sort((p, q) => (q.id === dest) - (p.id === dest) || !!q.fam - !!p.fam || on(q) - on(p) || p.pr - q.pr), put = [];
+  spots = [];
+  for (const p of items) {
+    const [x, y] = proj(p.p); if (x < -40 || y < -40 || x > W + 40 || y > H + 40) continue;
+    const sel = p.id === dest, big = sel || p.fam || (on(p) && (p.pr < 2 || s > .75 || set.size) && !hit(x - 15, y - 15, 30, 30)), r = sel ? 20 : p.fam ? 17 : big ? (s < .5 ? 12 : 14) : 4.500;
+    g.globalAlpha = p.old ? .6 : sel || on(p) ? 1 : .35; chip(g, x, y, r, p.col || COR[p.cat], p.icon, sel); g.globalAlpha = 1;
+    spots.push([p.id, x, y]); if (big) { box.push([x - r - 2, y - r - 2, x + r + 2, y + r + 2]); put.push([p, x, y, r, sel]); }
+  }
+  g.textAlign = 'center'; g.textBaseline = 'top'; g.lineJoin = 'round';
+  for (const [p, x, y, r, sel] of put) {
+    if (!sel && !p.fam && s < (p.my ? .3 : p.pr < 2 ? .55 : 1) && !set.size) continue; if (p.cat === 'wc' && p.name === 'Banheiros' && !sel) continue;
+    g.font = `700 ${sel ? 15 : 13}px ${FONT}`; const t = p.fam ? [p.name, p.old].filter(Boolean) : lines(p.name), lh = sel ? 17 : 15, w = Math.max(...t.map(v => g.measureText(v).width)) + 6, h = t.length * lh;
+    let yy = y + r + 3; if (!sel && !p.fam && hit(x - w / 2, yy, w, h)) { yy = y - r - 3 - h; if (hit(x - w / 2, yy, w, h)) continue; }
+    box.push([x - w / 2, yy, x + w / 2, yy + h]); g.lineWidth = 4; g.strokeStyle = '#fffffff0'; g.fillStyle = p.col || (p.my ? '#6b4d00' : COR[p.cat]);
+    t.forEach((v, i) => { g.strokeText(v, x, yy + i * lh); g.fillText(v, x, yy + i * lh); });
+  }
+  if (near) { // nossa posicao
+    const [x, y] = proj(shown_me), r = Math.min(240, acc * PX_M * s), h = face();
+    g.beginPath(); g.arc(x, y, Math.max(24, r), 0, 7); g.fillStyle = '#1f6bff2e'; g.fill();
+    g.save(); g.translate(x, y); g.beginPath();
+    if (h != null) { g.rotate((h - cam.b) * RAD); g.moveTo(0, -25); g.lineTo(18, 19); g.lineTo(0, 10); g.lineTo(-18, 19); g.closePath(); } else g.arc(0, 0, 11, 0, 7);
+    g.lineWidth = 7; g.strokeStyle = '#fff'; g.stroke(); g.fillStyle = '#1f6bff'; g.fill(); g.restore();
+  }
+  $('north').firstElementChild.style.transform = `rotate(${-cam.b}deg)`;
+}
+let spots = [];
+function ui() { $('loc').classList.toggle('on', follow > 0); $('north').hidden = to.b === HOME && follow !== 2; }
+
+/* ---------- toque ---------- */
+const ptr = new Map(); let moved = 0;
+const map = $('map');
+map.addEventListener('pointerdown', e => { if (e.target !== cv) return; if (!ptr.size) moved = 0; ptr.set(e.pointerId, [e.clientX, e.clientY]); try { map.setPointerCapture(e.pointerId); } catch {} $('q').blur(); });
+function zoomAt(k, X, Y) { const p = unproj(X, Y); cam.s *= k; limit(cam); const q = unproj(X, Y); cam.x += p[0] - q[0]; cam.y += p[1] - q[1]; }
+function shift(dx, dy) { const a = unproj(0, 0), b = unproj(dx, dy); cam.x += a[0] - b[0]; cam.y += a[1] - b[1]; }
+map.addEventListener('pointermove', e => {
+  const o = ptr.get(e.pointerId); if (!o) return; const n = [e.clientX, e.clientY], b = map.getBoundingClientRect(); moved += Math.hypot(n[0] - o[0], n[1] - o[1]);
+  if (moved > 8 && follow) { follow = 0; ui(); }
+  if (ptr.size === 1) { if (moved > 8) shift(n[0] - o[0], n[1] - o[1]); }
+  else if (ptr.size === 2) { const q = [...ptr].find(([k]) => k !== e.pointerId)[1]; shift((n[0] - o[0]) / 2, (n[1] - o[1]) / 2); zoomAt(Math.hypot(n[0] - q[0], n[1] - q[1]) / (Math.hypot(o[0] - q[0], o[1] - q[1]) || 1), (n[0] + q[0]) / 2 - b.left, (n[1] + q[1]) / 2 - b.top); }
+  ptr.set(e.pointerId, n); jump();
 });
 function up(e) {
-  if (!ptr.delete(e.pointerId) || ptr.size || e.type !== 'pointerup' || moved > 8) return;
-  const b = box(), x = e.clientX - b.left, y = e.clientY - b.top;
-  let best = null, bd = 34;
-  for (const p of all()) { const d = Math.hypot(p.x * view.s + view.x - x, (p.y - (p.my ? 0 : 28)) * view.s + view.y - y); if (d < bd) { bd = d; best = p; } }
-  if (best) pick(best.id);
+  if (!ptr.delete(e.pointerId) || ptr.size || e.type !== 'pointerup' || moved > 8) return paint();
+  const b = map.getBoundingClientRect(); let best = null, bd = 30;
+  for (const [id, x, y] of spots) { const d = Math.hypot(x - e.clientX + b.left, y - e.clientY + b.top); if (d < bd) { bd = d; best = id; } }
+  if (best) pick(best);
 }
-$('map').addEventListener('pointerup', up); $('map').addEventListener('pointercancel', up);
-$('map').addEventListener('wheel', e => { e.preventDefault(); const b = box(); follow = false; zoomAt(Math.exp(-e.deltaY * .0015), e.clientX - b.left, e.clientY - b.top); }, { passive: false });
-
-/* ---------- desenho ---------- */
-const scr = (x, y) => [x * view.s + view.x, y * view.s + view.y];
-function mapAngle() { // direcao da bussola, convertida para o desenho
-  const dir = heading ?? course;
-  if (dir == null || !me) return null;
-  const r = dir * Math.PI / 180, a = planeToDraw(...me), b = planeToDraw(me[0] + Math.cos(r) * 20, me[1] + Math.sin(r) * 20);
-  return Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
-}
-function draw() {
-  clamp();
-  $('world').style.transform = `translate(${view.x}px,${view.y}px) scale(${view.s})`;
-  let h = ''; const d = dest && all().find(p => p.id === dest);
-  if (cat !== 'tudo' && !d) for (const p of shown()) { const [x, y] = scr(p.x, p.y - 40); h += `<circle cx="${x}" cy="${y}" r="${Math.max(11, 24 * view.s)}" fill="none" stroke="#ffd23f" stroke-width="5"/>`; }
-  for (const m of mineItems()) { const [x, y] = scr(m.x, m.y); h += `<circle cx="${x}" cy="${y}" r="10" fill="#ffd23f" stroke="#14233d" stroke-width="3"/><text x="${x}" y="${y - 16}" text-anchor="middle" font-size="14" font-weight="700" fill="#14233d" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(m.name)}</text>`; }
-  if (d) {
-    const [x, y] = scr(d.x, d.y);
-    if (inPark()) {
-      const pts = [];
-      for (let i = 0; i <= 14; i++) pts.push(scr(...planeToDraw(me[0] + (d.p[0] - me[0]) * i / 14, me[1] + (d.p[1] - me[1]) * i / 14)));
-      pts[14] = [x, y]; const s = pts.map(p => p.map(v => v.toFixed(1)).join()).join(' ');
-      h += `<polyline points="${s}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${s}" fill="none" stroke="#c8161c" stroke-width="5" stroke-dasharray="2 11" stroke-linecap="round" stroke-linejoin="round"/>`;
-    }
-    if (!d.my) h += `<circle cx="${x}" cy="${y - 40 * view.s}" r="${Math.max(14, 28 * view.s)}" fill="none" stroke="#ffd23f" stroke-width="6"/>`;
-  }
-  if (inPark()) {
-    const c = planeToDraw(...me), e = planeToDraw(me[0] + acc * PX_M, me[1]), [x, y] = scr(...c);
-    const r = Math.min(260, Math.hypot(e[0] - c[0], e[1] - c[1]) * view.s), a = mapAngle();
-    h += `<circle id="pulse" cx="${x}" cy="${y}" r="${Math.max(18, r)}" fill="#1f6bff" opacity=".22"/>`;
-    if (a != null) h += `<path id="seta" transform="translate(${x} ${y}) rotate(${a + 90})" d="M0 -27L19 20L0 10L-19 20z" fill="#1f6bff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"/>`;
-    else h += `<circle cx="${x}" cy="${y}" r="11" fill="#1f6bff" stroke="#fff" stroke-width="4"/>`;
-  }
-  $('over').innerHTML = h;
-  $('loc').classList.toggle('on', follow && !!me);
-}
+map.addEventListener('pointerup', up); map.addEventListener('pointercancel', up);
+map.addEventListener('wheel', e => { e.preventDefault(); const b = map.getBoundingClientRect(); follow = 0; ui(); zoomAt(Math.exp(-e.deltaY * .0015), e.clientX - b.left, e.clientY - b.top); jump(); }, { passive: false });
 
 /* ---------- painel ---------- */
-function shown() {
+function list() {
   const q = norm($('q').value.trim());
-  let l = all().filter(p => (cat === 'tudo' || p.cat === cat || ALSO[cat]?.includes(p.n)) && (!q || norm(p.name + ' ' + (NOTE[p.n] || '') + ' ' + (p.cat === 'wc' ? 'banheiro' : '') + (p.n || '')).includes(q)));
-  return inPark() ? l.sort((a, b) => !!b.my - !!a.my || dist(a) - dist(b)) : l;
+  const l = all().filter(p => (cat === 'tudo' || p.cat === cat || ALSO[cat]?.includes(p.n)) && (!q || norm(p.name + ' ' + (NOTE[p.n] || '') + ' ' + (p.cat === 'wc' ? 'banheiro wc' : p.fam ? 'familia' : '') + ' ' + (p.n || '')).includes(q)));
+  return inPark() ? l.sort((a, b) => !!b.fam - !!a.fam || !!b.my - !!a.my || dist(a) - dist(b)) : l;
 }
-function listHTML(l) { return '<ul>' + l.map(p => `<li><button data-go="${esc(p.id)}"><b class="${p.my ? 'my' : ''}">${p.my ? '★' : p.n}</b><span>${esc(p.name)}</span><i>${me && dist(p) < 5000 ? fmt(dist(p)) : ''}</i></button></li>`).join('') + '</ul>'; }
+const listHTML = l => '<ul>' + l.map(p => `<li><button data-go="${esc(p.id)}"><canvas width="102" height="102" data-ic="${esc(p.icon)}" data-c="${p.col || COR[p.cat]}"></canvas><span>${esc(p.name)}</span><i>${p.old ? p.old + (me ? ' · ' : '') : ''}${me && dist(p) < 5000 ? fmt(dist(p)) : ''}</i></button></li>`).join('') + '</ul>';
 let sig = '';
 function panel(force) {
-  const d = dest && all().find(p => p.id === dest); let h;
+  const d = target(); let h;
   if (marking) h = `<div class="top"><div><h2>Marcar onde estou</h2></div><button class="x" data-act="close" aria-label="Fechar">×</button></div><p>Escolha um nome para achar este lugar depois.</p><div class="row">${['Nosso lugar', 'Carro', 'Ponto de encontro', 'Armário'].map(n => `<button class="sec" data-save="${n}">${n}</button>`).join('')}</div>`;
+  else if (grupo) h = famHTML();
   else if (d) {
-    const m = dist(d), near = inPark();
-    h = `<div class="top">${near ? `<div id="arrow" style="flex:none"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l7 19-7-4-7 4z"/></svg></div>` : ''}<div><h2>${esc(d.name)}</h2>${near ? `<div class="dist" id="dist"></div>` : ''}</div><button class="x" data-act="close" aria-label="Fechar">×</button></div>`;
-    if (near) h += `<p id="hint"></p>`;
+    const near = inPark();
+    h = `<div class="top">${near ? `<div id="arrow"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l7 19-7-4-7 4z"/></svg></div>` : ''}<div><h2>${esc(d.name)}</h2>${near ? `<div class="dist" id="dist"></div>` : ''}</div><button class="x" data-act="close" aria-label="Fechar">×</button></div>`;
+    if (near) h += `<p id="hint"></p>`; else if (d.fam && me) h += `<p>A ${fmt(dist(d))} de você.</p>`;
+    if (d.fam) h += `<p>${d.old ? 'Última posição ' + d.old + '.' : 'Posição ao vivo.'}</p>`;
     if (NOTE[d.n]) h += `<p>${NOTE[d.n]}</p>`;
     if (!me) h += `<button class="big" data-act="gps">Ligar GPS para me guiar</button>`;
-    h += '<div class="row">' + (near && !d.my && m < 90 ? `<button class="sec" data-act="fix">Já estou aqui: corrigir GPS</button>` : '') + (d.my ? `<button class="sec" data-act="del">Apagar marcação</button>` : '') + '</div>';
+    h += '<div class="row">' + (near ? `<button class="sec" data-act="go">Seguir rota</button>` : '') + (near && !d.my && !d.fam && dist(d) < 90 ? `<button class="sec" data-act="fix">Já estou aqui: corrigir GPS</button>` : '') + (d.my ? `<button class="sec" data-act="del">Apagar marcação</button>` : '') + '</div>';
   } else {
-    const q = $('q').value.trim(), l = shown(), full = q || cat !== 'tudo' || listOpen;
+    const q = $('q').value.trim(), l = list(), full = q || cat !== 'tudo' || listOpen;
     h = q || cat !== 'tudo' ? '' : `<h1>Para onde vamos?</h1>`;
     if (!me && watch == null) h += `<button class="big" data-act="gps">Ligar GPS</button>`;
-    h += l.length ? listHTML(full ? l : l.slice(0, 3 + mine.length)) : '<p>Nada encontrado com esse nome.</p>';
-    if (!full) h += `<div class="row"><button class="sec" data-act="more">Ver todos os lugares</button></div>`;
-    if (off[0] || off[1]) h += `<div class="row"><button class="sec" data-act="unfix">Desfazer correção do GPS</button></div>`;
+    if (full || me || fam.members.size) h += l.length ? listHTML(full ? l : l.slice(0, (me ? 3 : 0) + mine.length + fam.members.size)) : '<p>Nada encontrado com esse nome.</p>';
+    h += '<div class="row">' + `<button class="sec" data-act="fam">${fam.code ? 'Família: ' + (famItems().length + 1) + ' no grupo' : 'Família no mapa'}</button>` + (full ? '' : `<button class="sec" data-act="more">Ver todos os lugares</button>`) + `<a class="sec" href="desenho.html">Ver mapa ilustrado</a>` + (off[0] || off[1] ? `<button class="sec" data-act="unfix">Desfazer correção do GPS</button>` : '') + '</div>';
+    if (full) h += '<small>Caminhos pontilhados são estimados. Ruas: © colaboradores do OpenStreetMap.</small>';
   }
-  if (force || h !== sig) { $('body').innerHTML = h; sig = h; }
-  if (d && inPark()) live(d);
+  if (force || h !== sig) { $('body').innerHTML = h; sig = h; for (const c of document.querySelectorAll('canvas[data-ic]')) chip(c.getContext('2d'), 51, 51, 46, c.dataset.c, c.dataset.ic); }
+  if (d && !grupo && !marking && inPark()) live(d);
 }
+// Grupo da familia: entrar, convidar, sair
+let grupo = false, convite = '';
+const show = c => c.slice(0, 4) + '-' + c.slice(4);
+const link = () => location.origin + location.pathname.replace(/index\.html$/, '') + '#grupo=' + fam.code;
+function famHTML() {
+  const top = t => `<div class="top"><div><h2>${t}</h2></div><button class="x" data-act="close" aria-label="Fechar">×</button></div>`;
+  if (!fam.code) return top('Família no mapa') + `<p>Quem entrar com o mesmo código aparece no mapa dos outros. Só o grupo vê, e só com o mapa aberto.</p>
+    <label class="f">Seu nome<input id="nome" maxlength="14" autocomplete="off" value="${esc(fam.name)}"></label>
+    <label class="f">Código do grupo<input id="cod" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Deixe vazio para criar um grupo" value="${convite && show(convite)}"></label>
+    <button class="big" data-act="join">Entrar e mostrar minha posição</button>`;
+  const l = famItems();
+  return top('Família no mapa') + `<p>Código do grupo</p><div class="code">${show(fam.code)}</div>
+    <p>${fam.status !== 'on' ? 'Conectando. Confira a internet.' : me ? 'Você aparece para o grupo como <b>' + esc(fam.name) + '</b>.' : 'Ligue o GPS para aparecer no mapa dos outros.'}</p>
+    ${!me && watch == null ? '<button class="big" data-act="gps">Ligar GPS</button>' : ''}
+    ${l.length ? listHTML(l) : '<p>Ninguém mais apareceu ainda.</p>'}
+    <div class="row"><button class="sec" data-act="invite">Enviar convite</button>${l.length ? '<button class="sec" data-act="everyone">Ver todos no mapa</button>' : ''}<button class="sec" data-act="leave">Sair e parar de mostrar</button></div>`;
+}
+async function joinFam() {
+  const n = $('nome').value.trim(), c = Familia.clean($('cod').value);
+  if (!n) return say('Escreva seu nome para a família saber quem é você.');
+  if (c && c.length !== 8) return say('O código tem 8 letras e números. Confira com quem criou o grupo.');
+  if (!crypto?.subtle || !window.WebSocket) return say('Este navegador não consegue entrar no grupo. Use o Chrome ou o Safari pelo link <b>https</b>.');
+  fam.name = n; fam.code = c || Familia.newCode(); convite = ''; store.set('hb-grupo', fam.saved); say('');
+  if (me) fam.move(toLatLon(...me)); fam.start(); if (watch == null) gps(); panel(true);
+}
+async function invite() {
+  const text = `Entre no nosso mapa do Hot Beach. Código do grupo: ${show(fam.code)}`;
+  try { if (navigator.share) return await navigator.share({ text, url: link() }); await navigator.clipboard.writeText(text + ' ' + link()); say('Convite copiado. Cole no WhatsApp da família.'); }
+  catch (e) { if (e.name !== 'AbortError') say(`Mande este código para a família: <b>${show(fam.code)}</b>`); }
+}
+function plan() { const d = target(); if (!d || !inPark()) { way = null; return; } if (!way || !wayFrom || Math.hypot(way.to[0] - d.p[0], way.to[1] - d.p[1]) > 10 || Math.hypot(me[0] - wayFrom[0], me[1] - wayFrom[1]) > 10) { way = route(me, d.p); way.to = d.p; wayFrom = [...me]; } }
 function live(d) {
-  const m = dist(d), here = m < Math.max(12, Math.min(20, acc));
-  $('dist').textContent = here ? 'Você chegou' : fmt(m);
-  const a = planeToDraw(...me), mapA = Math.atan2(d.y - a[1], d.x - a[0]) * 180 / Math.PI + 90;
-  const real = Math.atan2(d.p[1] - me[1], d.p[0] - me[0]) * 180 / Math.PI;
-  $('arrow').firstElementChild.style.transform = `rotate(${heading == null ? mapA : real - heading}deg)`;
-  $('hint').textContent = here ? 'Olhe em volta, é bem aqui.' : `Cerca de ${Math.max(1, Math.round(m * 1.3 / 65))} min a pé, em linha reta. ${heading == null ? 'A seta segue o desenho do mapa.' : 'Aponte o celular para frente e siga a seta.'}`;
-  if (here && !arrived) { arrived = true; navigator.vibrate?.(200); }
-  if (m > 35) arrived = false;
+  plan(); const m = dist(d), here = m < Math.max(12, Math.min(20, acc)), len = Math.max(m, way.len - Math.hypot(me[0] - wayFrom[0], me[1] - wayFrom[1]) / PX_M);
+  $('dist').textContent = here ? 'Você chegou' : fmt(len);
+  let aim = d.p, walk = 0; // ponto da rota uns 15 m a frente
+  for (let i = 1; i < way.pts.length; i++) { walk += Math.hypot(way.pts[i][0] - way.pts[i - 1][0], way.pts[i][1] - way.pts[i - 1][1]); if (walk > 15 * PX_M) { aim = way.pts[i]; break; } }
+  const dir = Math.atan2(aim[1] - me[1], aim[0] - me[0]) / RAD;
+  $('arrow').firstElementChild.style.transform = `rotate(${dir - (heading ?? to.b)}deg)`;
+  $('hint').textContent = here ? 'Olhe em volta, é bem aqui.' : `Cerca de ${Math.max(1, Math.round(len / 65))} min a pé` + (way.straight ? ', em linha reta.' : way.est > .12 ? '. Parte do caminho é estimada.' : ' pelos caminhos do parque.');
+  if (here && !arrived) { arrived = true; navigator.vibrate?.(200); } if (m > 35) arrived = false;
 }
 function pick(id) {
-  dest = id; marking = false; arrived = false; follow = false; $('q').blur(); panel(true); $('panel').scrollTop = 0;
-  const d = all().find(p => p.id === id);
-  requestAnimationFrame(() => inPark() ? frame([[d.x, d.y], [d.x, d.y - 60], planeToDraw(...me)]) : center(d.x, d.y, Math.max(view.s, .9)));
+  dest = id; way = null; marking = grupo = false; arrived = false; $('q').blur(); panel(true); $('panel').scrollTop = 0; const d = target(); plan();
+  requestAnimationFrame(() => { size(); if (inPark()) frame(way.pts); else { follow = 0; to.x = d.p[0]; to.y = d.p[1]; to.s = Math.max(cam.s, 1.300); ui(); paint(); } });
 }
 
 /* ---------- GPS ---------- */
 function gps() {
-  follow = true;
   if (!window.isSecureContext || !navigator.geolocation) return say('O GPS só funciona abrindo o mapa por um link <b>https</b>, no Chrome ou no Safari.');
   compass(); awake();
-  if (watch != null) { if (me) whereMsg(); return me && inPark() && goMe(); }
-  say('Procurando sua posição. Se o celular pedir, toque em <b>Permitir</b>.');
-  watch = navigator.geolocation.watchPosition(got, fail, { enableHighAccuracy: true, maximumAge: 2000, timeout: 20000 });
-  panel();
+  if (watch != null) { if (me) whereMsg(); if (inPark()) chase(follow === 2 ? 1 : 2); return; }
+  follow = 2; say('Procurando sua posição. Se o celular pedir, toque em <b>Permitir</b>.');
+  watch = navigator.geolocation.watchPosition(got, fail, { enableHighAccuracy: true, maximumAge: 2000, timeout: 20000 }); panel();
 }
-function goMe() { center(...planeToDraw(...me), Math.max(view.s, 1)); }
+// 2: gira com o celular; 1: segue sem girar
+function chase(mode) { follow = mode; if (mode === 1) to.b = HOME; to.s = Math.max(cam.s, 1.700); ui(); paint(); }
 function whereMsg() {
-  if (!inPark()) {
-    const m = Math.hypot(me[0] - PLACES[1].p[0], me[1] - PLACES[1].p[1]) / PX_M;
-    say(`GPS ligado. Você está a ${fmt(m)} da entrada do parque. <a href="https://www.google.com/maps/dir/?api=1&destination=Hot+Beach+Olimpia" target="_blank" rel="noopener">Ver caminho no Google Maps</a>`);
-  } else if (acc > 40) say(`Sinal de GPS fraco agora (erro de até ${Math.round(acc)} m). Vá para um lugar aberto.`);
-  else say('');
+  if (!inPark()) { const e = PLACES[1].p, m = Math.hypot(me[0] - e[0], me[1] - e[1]) / PX_M; say(`GPS ligado. Você está a ${fmt(m)} da entrada do parque. <a href="https://www.google.com/maps/dir/?api=1&destination=Hot+Beach+Olimpia" target="_blank" rel="noopener">Ver caminho no Google Maps</a>`); }
+  else if (acc > 40) say(`Sinal de GPS fraco agora (erro de até ${Math.round(acc)} m). Vá para um lugar aberto.`); else say('');
 }
-function got(g) {
-  const n = toPlane(g.coords.latitude, g.coords.longitude), first = !raw; acc = g.coords.accuracy;
-  // Suaviza tremidas; salto grande ou sinal bom pesa mais.
-  const jump = raw && Math.hypot(n[0] - raw[0], n[1] - raw[1]) / PX_M;
-  const k = first || jump > 60 ? 1 : acc < 12 ? .7 : acc < 30 ? .45 : .25;
-  raw = first ? n : [raw[0] + (n[0] - raw[0]) * k, raw[1] + (n[1] - raw[1]) * k];
-  me = [raw[0] + off[0], raw[1] + off[1]];
-  // Sem bussola, a seta aponta para o sentido da caminhada.
-  if (!step || jump > 60) step = [...raw];
-  else if (Math.hypot(raw[0] - step[0], raw[1] - step[1]) / PX_M > Math.max(3, Math.min(10, acc / 3))) { course = Math.atan2(raw[1] - step[1], raw[0] - step[0]) * 180 / Math.PI; step = [...raw]; }
-  whereMsg(); panel();
-  if (inPark()) { const d = dest && all().find(p => p.id === dest); if (first && d) return pick(dest); if (follow) return first ? goMe() : center(...planeToDraw(...me)); }
-  draw();
+function got(e) {
+  const n = toPlane(e.coords.latitude, e.coords.longitude), first = !raw; acc = e.coords.accuracy;
+  const leap = raw && Math.hypot(n[0] - raw[0], n[1] - raw[1]) / PX_M, k = first || leap > 60 ? 1 : acc < 12 ? .7 : acc < 30 ? .45 : .25;
+  raw = first ? n : [raw[0] + (n[0] - raw[0]) * k, raw[1] + (n[1] - raw[1]) * k]; me = [raw[0] + off[0], raw[1] + off[1]];
+  if (!step || leap > 60) step = [...raw]; else if (Math.hypot(raw[0] - step[0], raw[1] - step[1]) / PX_M > Math.max(3, Math.min(10, acc / 3))) { course = Math.atan2(raw[1] - step[1], raw[0] - step[0]) / RAD; step = [...raw]; }
+  fam.move(toLatLon(...me)); whereMsg(); panel(); if (first && inPark()) { if (dest && !grupo) return pick(dest); chase(2); } paint();
 }
 function fail(e) {
-  if (e.code === 1) { navigator.geolocation.clearWatch(watch); watch = null; follow = false; say('A localização está bloqueada. Libere em <b>configurações do navegador, Localização</b>, e toque em Ligar GPS de novo.'); panel(); }
+  if (e.code === 1) { navigator.geolocation.clearWatch(watch); watch = null; follow = 0; ui(); say('A localização está bloqueada. Libere em <b>configurações do navegador, Localização</b>, e toque em Ligar GPS de novo.'); panel(); }
   else say('Ainda sem sinal de GPS. Confira se a localização do celular está ligada e fique em área aberta.');
 }
 let compassOn = false;
 async function compass() {
   if (compassOn) return; compassOn = true;
-  try { if (window.DeviceOrientationEvent?.requestPermission && await DeviceOrientationEvent.requestPermission() !== 'granted') return; } catch { return; }
+  try { if (window.DeviceOrientationEvent?.requestPermission && await DeviceOrientationEvent.requestPermission() !== 'granted') return compassOn = false; } catch { compassOn = false; return; }
   let last = 0;
-  const h = e => {
-    let v = e.webkitCompassHeading ?? (e.absolute && e.alpha != null ? 360 - e.alpha : null);
-    if (v == null) return;
-    v += screen.orientation?.angle || 0;
-    const r = Math.PI / 180, p = heading ?? v; // media circular
-    heading = Math.atan2(Math.sin(p * r) * .7 + Math.sin(v * r) * .3, Math.cos(p * r) * .7 + Math.cos(v * r) * .3) / r;
-    if (Date.now() - last < 70 || !me || ptr.size) return; last = Date.now(); draw();
-    const d = dest && !marking && all().find(q => q.id === dest); if (d && inPark() && $('dist')) live(d);
-  };
-  addEventListener('ondeviceorientationabsolute' in window ? 'deviceorientationabsolute' : 'deviceorientation', h);
+  addEventListener('ondeviceorientationabsolute' in window ? 'deviceorientationabsolute' : 'deviceorientation', e => {
+    let v = e.webkitCompassHeading ?? (e.absolute && e.alpha != null ? 360 - e.alpha : null); if (v == null) return;
+    v += screen.orientation?.angle || 0; const p = heading ?? v;
+    heading = Math.atan2(Math.sin(p * RAD) * .75 + Math.sin(v * RAD) * .25, Math.cos(p * RAD) * .75 + Math.cos(v * RAD) * .25) / RAD;
+    if (Date.now() - last < 60 || !me) return; last = Date.now(); paint(); const d = target(); if (d && !marking && inPark() && $('dist')) live(d);
+  });
 }
 async function awake() { try { if (!lock || lock.released) lock = await navigator.wakeLock?.request('screen'); } catch {} }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && watch != null) awake(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (watch != null) awake(); fam.wake(); navigator.serviceWorker?.getRegistration().then(r => r?.update()).catch(() => {}); });
 
 /* ---------- botoes ---------- */
-const chips = () => $('cats').innerHTML = CATS.map(([k, n]) => `<button data-cat="${k}" aria-pressed="${k === cat}">${n}</button>`).join('');
-$('cats').onclick = e => { const k = e.target.dataset.cat; if (!k) return; cat = k === cat ? 'tudo' : k; dest = null; marking = false; for (const b of $('cats').children) b.setAttribute('aria-pressed', b.dataset.cat === cat); panel(true); $('panel').scrollTop = 0; requestAnimationFrame(draw); };
-$('q').oninput = () => { dest = null; marking = false; panel(); draw(); };
+$('cats').innerHTML = CATS.map(([k, n]) => `<button data-cat="${k}" style="--c:${COR[k]}" aria-pressed="${k === cat}">${n}</button>`).join('');
+$('cats').onclick = e => { const k = e.target.dataset.cat; if (!k) return; cat = k === cat ? 'tudo' : k; dest = null; marking = grupo = false; for (const b of $('cats').children) b.setAttribute('aria-pressed', b.dataset.cat === cat); panel(true); $('panel').scrollTop = 0; requestAnimationFrame(() => { size(); if (cat !== 'tudo') frame([...list().map(p => p.p), ...(inPark() ? [me] : [])]); else paint(); }); };
+$('q').oninput = () => { dest = null; marking = grupo = false; panel(); paint(); };
 $('loc').onclick = gps;
-$('mark').onclick = () => { if (!inPark()) { say(me ? 'Você só pode marcar um lugar quando estiver no parque.' : 'Ligue o GPS primeiro para marcar onde você está.'); return; } marking = true; dest = null; panel(true); };
+$('north').onclick = () => { if (follow === 2) follow = 1; to.b = HOME; ui(); paint(); };
+$('mark').onclick = () => { if (!inPark()) return say(me ? 'Você só pode marcar um lugar quando estiver no parque.' : 'Ligue o GPS primeiro para marcar onde você está.'); marking = true; grupo = false; dest = null; panel(true); };
 $('body').onclick = e => {
   const b = e.target.closest('button'); if (!b) return; const { go, act, save } = b.dataset;
   if (go) return pick(go);
-  if (save) { const id = 'm' + Date.now(); mine = mine.filter(m => m.name !== save); mine.push({ id, name: save, ll: toLatLon(...me) }); store.set('hb-meus', mine); marking = false; dest = null; say(`<b>${save}</b> marcado. Ele aparece com uma estrela na lista.`); }
-  if (act === 'gps') return gps();
-  if (act === 'more') listOpen = true;
-  if (act === 'close') { dest = null; marking = false; listOpen = false; }
+  if (save) { mine = mine.filter(m => m.name !== save); mine.push({ id: 'm' + Date.now(), name: save, ll: toLatLon(...me) }); store.set('hb-meus', mine); marking = false; dest = null; say(`<b>${save}</b> marcado. Ele aparece com uma estrela na lista.`); }
+  if (act === 'gps') return gps(); if (act === 'go') return chase(2); if (act === 'more') listOpen = true;
+  if (act === 'fam') { grupo = true; dest = null; }
+  if (act === 'join') return joinFam(); if (act === 'invite') return invite();
+  if (act === 'everyone') { grupo = false; panel(true); const q = [...famItems().map(p => p.p), ...(me ? [me] : [])].filter(p => p[0] > 40 && p[0] < 2030 && p[1] > 60 && p[1] < 1520); if (!q.length) return say('Ninguém do grupo está no parque agora.'); return requestAnimationFrame(() => { size(); frame(q); }); }
+  if (act === 'leave') { fam.stop(); store.set('hb-grupo', fam.saved); grupo = false; say('Você saiu do grupo. Sua posição não é mais enviada.'); }
+  if (act === 'close') { dest = null; marking = grupo = false; listOpen = false; }
   if (act === 'del') { mine = mine.filter(m => m.id !== dest); store.set('hb-meus', mine); dest = null; }
-  if (act === 'fix') { const d = all().find(p => p.id === dest); off = [d.p[0] - raw[0], d.p[1] - raw[1]]; me = [...d.p]; store.set('hb-ajuste', off); say('GPS corrigido para este ponto.'); }
+  if (act === 'fix') { const d = target(); off = [d.p[0] - raw[0], d.p[1] - raw[1]]; me = [...d.p]; way = null; store.set('hb-ajuste', off); say('GPS corrigido para este ponto.'); }
   if (act === 'unfix') { off = [0, 0]; if (raw) me = [...raw]; store.set('hb-ajuste', off); }
-  panel(true); requestAnimationFrame(draw);
+  panel(true); paint();
 };
-new ResizeObserver(() => draw()).observe($('map'));
-chips(); panel(true);
-{ const b = box(); center(b.width < 800 ? 1330 : 1050, 480, Math.max(b.width / W, Math.min(1, b.height / H))); }
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+function size() { const b = map.getBoundingClientRect(), d = Math.min(3, devicePixelRatio || 1); if (b.width === W && b.height === H && d === D) return; W = b.width; H = b.height; D = d; cv.width = W * D; cv.height = H * D; }
+new ResizeObserver(() => { size(); draw(); }).observe(map);
+panel(true); size(); frame([[505, 1300], [1910, 420], [1650, 960], [1000, 900]]); Object.assign(cam, to); draw();
+// Convite recebido por link: abre com o codigo preenchido, sem entrar sozinho.
+const inv = () => { const c = Familia.clean((location.hash.match(/^#grupo=(.+)/) || [])[1] || ''); if (c.length !== 8) return; history.replaceState(null, '', location.pathname); if (fam.code === c) { grupo = true; return panel(true); } if (fam.code) return say('Você já está em outro grupo. Saia dele para usar este convite.'); convite = c; grupo = true; panel(true); };
+inv(); addEventListener('hashchange', inv);
+if (fam.code) { fam.start(); navigator.permissions?.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted' && watch == null) gps(); }).catch(() => {}); }
+setInterval(() => { if (fam.members.size) { panel(); paint(); } }, 30000);
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  const had = navigator.serviceWorker.controller; let once = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !once) { once = true; location.reload(); } }); // versao nova chegou
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
 }
 </script>
 </body>
