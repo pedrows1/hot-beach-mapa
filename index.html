@@ -303,7 +303,7 @@ function panel(force) {
     h = q || cat !== 'tudo' ? '' : `<h1>Para onde vamos?</h1>`;
     if (!me && watch == null) h += `<button class="big" data-act="gps">Ligar GPS</button>`;
     if (full || me || fam.members.size) h += l.length ? listHTML(full ? l : l.slice(0, (me ? 3 : 0) + mine.length + fam.members.size)) : '<p>Nada encontrado com esse nome.</p>';
-    h += '<div class="row">' + `<button class="sec" data-act="fam">${fam.code ? 'Família: ' + (famItems().length + 1) + ' no grupo' : 'Família no mapa'}</button>` + (full ? '' : `<button class="sec" data-act="more">Ver todos os lugares</button>`) + `<a class="sec" href="desenho.html">Ver mapa ilustrado</a>` + (off[0] || off[1] ? `<button class="sec" data-act="unfix">Desfazer correção do GPS</button>` : '') + '</div>';
+    h += '<div class="row">' + `<button class="sec" data-act="fam">${fam.code ? 'Família: ' + (famItems().length + 1) + ' no grupo' : 'Família no mapa'}</button>` + (full ? '' : `<button class="sec" data-act="more">Ver todos os lugares</button>`) + (off[0] || off[1] ? `<button class="sec" data-act="unfix">Desfazer correção do GPS</button>` : '') + '</div>';
     if (full) h += '<small>Caminhos pontilhados são estimados. Ruas: © colaboradores do OpenStreetMap.</small>';
   }
   if (force || h !== sig) { $('body').innerHTML = h; sig = h; for (const c of document.querySelectorAll('canvas[data-ic]')) chip(c.getContext('2d'), 51, 51, 46, c.dataset.c, c.dataset.ic); }
