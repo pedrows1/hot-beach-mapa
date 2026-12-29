@@ -106,6 +106,8 @@ const NOTE = {
   10: 'Torre de toboáguas.', 14: 'Principal área de alimentação do parque.',
   16: 'Tem bar na piscina.', 36: 'Circuito suspenso com passarelas.'
 };
+const FOTOS = ['atr', 'agua', 'kids', 'com', 'bang', 'hotel']; // banheiro e servico nao precisam
+const fotos = n => 'https://www.google.com/search?udm=2&q=' + encodeURIComponent(n + (/hot beach/i.test(n) ? '' : ' Hot Beach') + ' Ol\u00edmpia');
 const ALSO = { com: [16], wc: [4] };
 // Icones 24x24, em traco branco.
 const ICON = {
@@ -320,7 +322,7 @@ function panel(force) {
     if (d.fam) h += `<p>${d.old ? 'Última posição ' + d.old + '.' : 'Posição ao vivo.'}</p>`;
     if (NOTE[d.n]) h += `<p>${NOTE[d.n]}</p>`;
     if (!me) h += `<button class="big" data-act="gps">Ligar GPS para me guiar</button>`;
-    h += '<div class="row">' + (near ? `<button class="sec" data-act="go">Seguir rota</button>` : '') + (near && !d.my && !d.fam && dist(d) < 90 ? `<button class="sec" data-act="fix">Já estou aqui: corrigir GPS</button>` : '') + (d.my ? `<button class="sec" data-act="del">Apagar marcação</button>` : '') + '</div>';
+    h += '<div class="row">' + (FOTOS.includes(d.cat) ? `<a class="sec" href="${fotos(d.name)}" target="_blank" rel="noopener">Ver fotos</a>` : '') + (near ? `<button class="sec" data-act="go">Seguir rota</button>` : '') + (near && !d.my && !d.fam && dist(d) < 90 ? `<button class="sec" data-act="fix">Já estou aqui: corrigir GPS</button>` : '') + (d.my ? `<button class="sec" data-act="del">Apagar marcação</button>` : '') + '</div>';
   } else {
     const l = list();
     h = '<div class="row">' + `<button class="sec" data-act="fam">${fam.code ? 'Família: ' + (famItems().length + 1) + ' no grupo' : 'Família no mapa'}</button>` + (off[0] || off[1] ? `<button class="sec" data-act="unfix">Desfazer correção do GPS</button>` : '') + '</div>';
