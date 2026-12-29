@@ -105,13 +105,14 @@ const PATHS = [
   [0,[1700,703],[1735,685],[1748,645],[1763,615]], [1,[1763,615],[1765,590],[1755,560],[1745,528]], [1,[1745,528],[1700,535],[1650,535]],
   [1,[1765,590],[1795,590],[1845,585],[1838,555]], [0,[1745,528],[1785,515]], [1,[1785,515],[1793,455],[1785,430],[1750,425],[1725,402],[1705,375]], [1,[1785,430],[1850,415],[1880,402],[1905,412]],
   [0,[1705,375],[1690,335],[1760,325]], [0,[1433,565],[1428,545]],
-  [0,[1533,748],[1575,756],[1625,762],[1650,768]], [1,[1457,842],[1500,840],[1540,810]], [0,[250,1290],[400,1330]]
+  [0,[1533,748],[1575,756],[1625,762],[1650,768]], [1,[1457,842],[1500,840],[1540,810]], [0,[250,1290],[400,1330]],
+  [0,[440,1280],[495,1312],[545,1305],[562,1265],[575,1240],[600,1222]], [1,[545,1305],[585,1312],[650,1291],[700,1281],[735,1265],[775,1250]]
 ];
 
 // n: numero no mapa do parque; pr: prioridade na tela (1 aparece primeiro)
 const PLACES = [
-  [1,'Estacionamento','serv','P',250,1290,1],[2,'Recepção','serv','i',562,1228,1],[3,'Central de Informações','serv','i',822,1266,2],[4,'Vestiários','wc','wc',862,1240,2],
-  [5,'Arena Hot Beach','atr','ball',897,1172,2],[6,'Ambulatório','serv','plus',900,1064,1],[7,'Hot Pipe','atr','slide',976,1163,1],[8,'Banheiros','wc','wc',966,962,1],
+  [1,'Estacionamento','serv','P',250,1290,1],[2,'Recepção','serv','i',545,1305,1],[3,'Central de Informações','serv','i',532,1238,1],[4,'Vestiários','wc','wc',862,1240,2],
+  [5,'Arena Hot Beach','atr','ball',1082,1170,2],[6,'Ambulatório','serv','plus',900,1064,1],[7,'Hot Pipe','atr','slide',976,1163,1],[8,'Banheiros','wc','wc',966,962,1],
   [9,'Tirô do Parafuso','atr','zip',996,918,1],[10,'Irado','atr','slide',1072,968,1],[11,'Estação Residence Club','serv','star',1222,1010,3],[12,'Tupi Niki','com','food',1197,908,2],
   [13,'Cabanas Chandon','bang','hut',1268,832,3],[14,'Cais do Porto','com','food',1212,712,1],[15,'Rio Eba','agua','wave',1355,757,1],[16,'Piscina Bar Molhado','agua','wave',1312,705,1],
   [17,'Banheiros','wc','wc',1184,1174,1],[18,'Bangalôs Oásis','bang','hut',1228,1161,3],[19,'Oásis','agua','wave',1222,1098,1],[20,'Sala Residence Club','serv','star',1330,998,3],
@@ -120,6 +121,7 @@ const PLACES = [
   [29,'Tindolelê','kids','slide',1584,612,2],[30,'Esquindô Lêlê','kids','kid',1545,582,1],[31,'Banheiros','wc','wc',1473,616,1],[32,'Acesso hóspedes Hot Beach Resort','hotel','key',1433,562,2],
   [33,'Pula Pula Pipoquinha','kids','kid',1622,590,3],[34,'Entra na Roda','kids','kid',1652,536,2],[35,'Vila Guarani','kids','kid',1724,528,2],[36,'Viiixi','atr','star',1838,552,1],
   [37,'Roda Pião','kids','kid',1915,417,2],[38,'Hot Beach Suites','hotel','bed',1790,275,1],[39,'Hot Beach Resort','hotel','bed',1440,470,1],
+  [43,'Bar Molhado da Praia','com','food',1480,920,2],[44,'Esquina da Turma','com','food',1678,800,2],[45,'Palco Praia','serv','star',1570,855,2],[46,'Banheiros','wc','wc',697,1182,1], // 43 a 46: mapa oficial de 2025, posicao pelo satelite
   [42,'Embolada','atr','slide',936,1236,1] // so existe no mapa oficial de 2025; 42 e numero nosso
 ].map(([n, name, cat, icon, x, y, pr]) => ({ id: 'p' + n, n, name, cat, icon, p: [x, y], pr }));
 
