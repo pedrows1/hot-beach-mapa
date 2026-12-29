@@ -104,7 +104,8 @@ const CATS = [['tudo','Tudo'],['atr','Radicais'],['agua','Piscinas'],['kids','Cr
 const NOTE = {
   7: 'Descida em dupla.', 9: 'Tirolesa, com saída na torre do Irado. Costuma ser paga à parte.',
   10: 'Torre de toboáguas.', 14: 'Principal área de alimentação do parque.',
-  16: 'Tem bar na piscina.', 36: 'Circuito suspenso com passarelas.'
+  16: 'Tem bar na piscina.', 36: 'Circuito suspenso com passarelas.',
+  42: 'Corrida de tapete em quatro pistas, com 15 m de altura. Altura m\u00ednima: 1,20 m.'
 };
 const FOTOS = ['atr', 'agua', 'kids', 'com', 'bang', 'hotel']; // banheiro e servico nao precisam
 const fotos = n => 'https://www.google.com/search?udm=2&q=' + encodeURIComponent(n + (/hot beach/i.test(n) ? '' : ' Hot Beach') + ' Ol\u00edmpia');
@@ -231,7 +232,7 @@ function draw() {
   g.setLineDash([10, 6]); stroke(S.zip, 1.600, '#5a6473'); g.setLineDash([]);
   g.setTransform(D, 0, 0, D, 0, 0);
 
-  const d = target(), near = inPark();
+  const d = target(), near = shown_me && inPark(); // shown_me nasce no primeiro tick
   if (d && near && way) { // rota
     const q = way.pts.map(proj); g.beginPath(); q.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p));
     g.lineWidth = 11; g.strokeStyle = '#fff'; g.stroke(); g.lineWidth = 7; g.strokeStyle = '#d8262c'; if (way.straight) { g.lineWidth = 5; g.setLineDash([.1, 10]); } g.stroke(); g.setLineDash([]);
